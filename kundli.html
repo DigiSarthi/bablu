@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Kundli Milan - नि:शुल्क गुण मिलान</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Teko:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #FF671F; /* Saffron */
+            --secondary-color: #8B0000; /* Deep Maroon */
+            --text-color: #333;
+            --bg-color: #FFF8E1; /* Light Cream */
+            --card-bg: #FFFFFF;
+            --header-grad: linear-gradient(135deg, #FF671F, #8B0000);
+            --shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: var(--header-grad);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        header h1 {
+            font-family: 'Teko', sans-serif;
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--primary-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .card-header {
+            font-family: 'Teko', sans-serif;
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .card-header::before {
+            content: '📜';
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+
+        .form-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .form-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--secondary-color);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-column h3 {
+            font-family: 'Teko', sans-serif;
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background: var(--header-grad);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 2rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-submit:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(255, 103, 31, 0.4);
+        }
+
+        #results-section {
+            display: none; /* Hidden by default */
+        }
+
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+        }
+
+        .results-table th, .results-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .results-table th {
+            background-color: #f9f9f9;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        .results-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .results-table tr:hover {
+            background-color: #fff3e0;
+        }
+
+        .total-score-card {
+            text-align: center;
+            background: var(--header-grad);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .total-score-card h3 {
+            font-family: 'Teko', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .total-score-card p {
+            font-size: 1.2rem;
+        }
+
+        .dosha-card {
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            border-radius: 10px;
+        }
+
+        .dosha-present {
+            background: #fff0f0;
+            border-left: 5px solid #d32f2f;
+        }
+        .dosha-absent {
+            background: #f1fff0;
+            border-left: 5px solid #388e3c;
+        }
+
+        .dosha-card h4 {
+            color: var(--secondary-color);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .dosha-present h4 {
+            color: #d32f2f;
+        }
+        .dosha-absent h4 {
+            color: #388e3c;
+        }
+
+        .dosha-card strong {
+            font-weight: 600;
+        }
+
+        .kundli-charts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .kundli-chart {
+            border: 2px solid var(--primary-color);
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .kundli-chart h4 {
+            font-family: 'Teko', sans-serif;
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+        
+        /* South Indian Style Chart */
+        .chart-table {
+            width: 100%;
+            height: 250px;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+        .chart-table td {
+            border: 1px solid var(--text-color);
+            position: relative;
+            vertical-align: top;
+            padding: 4px;
+            font-size: 0.8rem;
+        }
+        .house-number {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: #999;
+        }
+        .planets {
+            font-weight: 500;
+        }
+        #boy-chart-table td:nth-child(1), #girl-chart-table td:nth-child(1) { width: 25%; }
+        #boy-chart-table td:nth-child(2), #girl-chart-table td:nth-child(2) { width: 50%; }
+        #boy-chart-table td:nth-child(3), #girl-chart-table td:nth-child(3) { width: 25%; }
+
+        #boy-chart-table tr:nth-child(1) td:nth-child(2) {
+             background-image: linear-gradient(to top right, transparent 49.5%, var(--text-color) 49.5%, var(--text-color) 50.5%, transparent 50.5%),
+                              linear-gradient(to top left, transparent 49.5%, var(--text-color) 49.5%, var(--text-color) 50.5%, transparent 50.5%);
+        }
+         #girl-chart-table tr:nth-child(1) td:nth-child(2) {
+             background-image: linear-gradient(to top right, transparent 49.5%, var(--text-color) 49.5%, var(--text-color) 50.5%, transparent 50.5%),
+                              linear-gradient(to top left, transparent 49.5%, var(--text-color) 49.5%, var(--text-color) 50.5%, transparent 50.5%);
+        }
+        
+        .final-verdict-card {
+            background: var(--card-bg);
+        }
+        
+        .final-verdict-card h3 {
+            text-align: center;
+            font-family: 'Teko', sans-serif;
+            font-size: 2.2rem;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+        }
+        .verdict-good {
+            background: #e8f5e9; color: #2e7d32;
+        }
+        .verdict-avg {
+            background: #fffde7; color: #fbc02d;
+        }
+        .verdict-bad {
+            background: #ffebee; color: #c62828;
+        }
+        
+        .points-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .points-list ul {
+            list-style: none;
+        }
+        
+        .points-list li {
+            padding-left: 25px;
+            position: relative;
+            margin-bottom: 0.5rem;
+        }
+        
+        .points-list li::before {
+            position: absolute;
+            left: 0;
+            top: 5px;
+            font-size: 1rem;
+        }
+        
+        .positive-points li::before { content: '✅'; }
+        .negative-points li::before { content: '❌'; }
+        
+        #btn-download {
+            display: none;
+            width: auto;
+            padding: 0.8rem 1.5rem;
+            background: var(--secondary-color);
+            float: right;
+            margin-top: 1rem;
+            font-size: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem;
+            background: #333;
+            color: #fff;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>Kundli Milan (गुण मिलान)</h1>
+            <p>Vedic Horoscope Matching for a Prosperous Married Life</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="card" id="input-form">
+            <h2 class="card-header">Enter Birth Details (जन्म विवरण)</h2>
+            <form id="kundliForm">
+                <div class="form-section">
+                    <div class="form-column">
+                        <h3>वर (Boy)</h3>
+                        <div class="form-group">
+                            <label for="boy-name">Name (नाम)</label>
+                            <input type="text" id="boy-name" placeholder="Enter boy's name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="boy-dob">Date of Birth (जन्म तिथि)</label>
+                            <input type="date" id="boy-dob" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="boy-tob">Time of Birth (जन्म समय)</label>
+                            <input type="time" id="boy-tob" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="boy-pob">Place of Birth (जन्म स्थान)</label>
+                            <input type="text" id="boy-pob" placeholder="e.g., Delhi, India" required>
+                        </div>
+                    </div>
+                    <div class="form-column">
+                        <h3>वधु (Girl)</h3>
+                        <div class="form-group">
+                            <label for="girl-name">Name (नाम)</label>
+                            <input type="text" id="girl-name" placeholder="Enter girl's name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="girl-dob">Date of Birth (जन्म तिथि)</label>
+                            <input type="date" id="girl-dob" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="girl-tob">Time of Birth (जन्म समय)</label>
+                            <input type="time" id="girl-tob" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="girl-pob">Place of Birth (जन्म स्थान)</label>
+                            <input type="text" id="girl-pob" placeholder="e.g., Mumbai, India" required>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">Milan Karein (Match Horoscopes)</button>
+            </form>
+        </section>
+
+        <section id="results-section">
+            
+            <div id="report-content">
+                <div class="card">
+                    <h2 class="card-header">Ashtakoot Guna Milan (अष्टकूट गुण मिलान)</h2>
+                    <table class="results-table" id="guna-milan-table">
+                        <thead>
+                            <tr>
+                                <th>Koot (कूट)</th>
+                                <th>Boy (वर)</th>
+                                <th>Girl (वधु)</th>
+                                <th>Score (प्राप्त अंक)</th>
+                                <th>Out of (कुल अंक)</th>
+                                <th>Explanation (विवरण)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            </tbody>
+                    </table>
+                     <div class="total-score-card">
+                        <h3 id="total-score"></h3>
+                        <p id="score-percentage"></p>
+                    </div>
+                </div>
+
+                <div class="card">
+                     <h2 class="card-header">Kundli Charts (जन्म कुंडली)</h2>
+                     <div class="kundli-charts">
+                         <div class="kundli-chart">
+                             <h4 id="boy-chart-name">Boy's Chart</h4>
+                             <table class="chart-table" id="boy-chart-table">
+                                </table>
+                         </div>
+                          <div class="kundli-chart">
+                             <h4 id="girl-chart-name">Girl's Chart</h4>
+                             <table class="chart-table" id="girl-chart-table">
+                                 </table>
+                         </div>
+                     </div>
+                </div>
+    
+                <div class="card">
+                    <h2 class="card-header">Dosha Analysis (दोष विश्लेषण)</h2>
+                    <div id="dosha-analysis">
+                        </div>
+                </div>
+    
+                <div class="card">
+                    <h2 class="card-header">Compatibility Analysis (विस्तृत विश्लेषण)</h2>
+                    <div id="compatibility-analysis">
+                        </div>
+                </div>
+    
+                <div class="card final-verdict-card">
+                    <h2 class="card-header">Final Verdict & Summary (अंतिम निष्कर्ष)</h2>
+                     <h3 id="final-verdict-text"></h3>
+                    <div class="points-list">
+                        <div class="positive-points">
+                            <h4>Positive Points (सकारात्मक पहलू)</h4>
+                            <ul id="positive-points-list"></ul>
+                        </div>
+                         <div class="negative-points">
+                            <h4>Negative Points (नकारात्मक पहलू)</h4>
+                            <ul id="negative-points-list"></ul>
+                        </div>
+                    </div>
+                    <p id="final-summary"></p>
+                </div>
+            </div>
+
+            <button id="btn-download" class="btn-submit">Download PDF Report</button>
+
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Jyotish Portal. All Rights Reserved. For educational purposes only.</p>
+        </div>
+    </footer>
+
+
+    <script>
+        document.getElementById('kundliForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // --- Get Form Data ---
+            const boyName = document.getElementById('boy-name').value;
+            const girlName = document.getElementById('girl-name').value;
+
+            // --- Show Results & Hide Form ---
+            document.getElementById('results-section').style.display = 'block';
+            document.getElementById('btn-download').style.display = 'block';
+            document.getElementById('input-form').style.display = 'none';
+            window.scrollTo(0, 0);
+
+            // --- Generate Mock Data & Populate UI ---
+            generateAshtakootMilan();
+            generateKundliCharts(boyName, girlName);
+            generateDoshaAnalysis();
+            generateCompatibilityAnalysis();
+            generateFinalVerdict();
+        });
+
+        // --- PDF Download Functionality ---
+        document.getElementById('btn-download').addEventListener('click', function() {
+            const reportElement = document.getElementById('report-content');
+            const boyName = document.getElementById('boy-name').value;
+            const girlName = document.getElementById('girl-name').value;
+            const opt = {
+                margin:       0.5,
+                filename:     `Kundli_Milan_${boyName}_${girlName}.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true },
+                jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+            html2pdf().from(reportElement).set(opt).save();
+        });
+
+        // --- Demo Logic Functions ---
+
+        let totalGunaScore = 0;
+
+        function getRandomElement(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        function generateAshtakootMilan() {
+            const tableBody = document.querySelector("#guna-milan-table tbody");
+            tableBody.innerHTML = '';
+            totalGunaScore = 0;
+
+            const kootData = [
+                { name: 'Varna (वर्ण)', max: 1, boy: ['Kshatriya', 'Brahmin', 'Vaishya', 'Shudra'], girl: ['Kshatriya', 'Brahmin', 'Vaishya', 'Shudra'], score: Math.random() > 0.3 ? 1 : 0, explanation: 'Mental and spiritual compatibility. मिलान ठीक है।' },
+                { name: 'Vashya (वश्य)', max: 2, boy: ['Manav', 'Vanchar', 'Jalchar', 'Chatushpad'], girl: ['Manav', 'Vanchar', 'Jalchar', 'Chatushpad'], score: Math.floor(Math.random() * 3), explanation: 'Dominance and control in relationship. आपसी समझ अच्छी रहेगी।' },
+                { name: 'Tara (तारा)', max: 3, boy: ['Janma', 'Sampat', 'Vipat', 'Kshema'], girl: ['Janma', 'Sampat', 'Vipat', 'Kshema'], score: Math.random() > 0.2 ? 3 : 1.5, explanation: 'Destiny and health compatibility. भाग्य का साथ मिलेगा।' },
+                { name: 'Yoni (योनि)', max: 4, boy: ['Ashwa', 'Gaja', 'Mesha', 'Sarpa'], girl: ['Ashwa', 'Gaja', 'Mesha', 'Sarpa'], score: Math.floor(Math.random() * 5), explanation: 'Physical and sexual compatibility. शारीरिक आकर्षण उत्तम है।' },
+                { name: 'Graha Maitri (ग्रह मैत्री)', max: 5, boy: ['Sun', 'Moon', 'Mars', 'Mercury'], girl: ['Jupiter', 'Venus', 'Saturn', 'Rahu'], score: Math.floor(Math.random() * 6), explanation: 'Mental compatibility and affection. मानसिक तालमेल अच्छा है।' },
+                { name: 'Gana (गण)', max: 6, boy: ['Dev', 'Manushya', 'Rakshas'], girl: ['Dev', 'Manushya', 'Rakshas'], score: Math.random() > 0.4 ? 6 : 0, explanation: 'Temperament and nature match. स्वभाव में समानता है।' },
+                { name: 'Bhakoot (भकूट)', max: 7, boy: ['1/7', '2/12', '5/9'], girl: ['1/7', '3/11', '6/8'], score: Math.random() > 0.3 ? 7 : 0, explanation: 'Family and emotional compatibility. परिवार में सुख-समृद्धि रहेगी।' },
+                { name: 'Nadi (नाड़ी)', max: 8, boy: ['Adi', 'Madhya', 'Antya'], girl: ['Adi', 'Madhya', 'Antya'], score: Math.random() > 0.5 ? 8 : 0, explanation: 'Health and progeny prospects. संतान पक्ष मजबूत है।' }
+            ];
+
+            kootData.forEach(koot => {
+                totalGunaScore += koot.score;
+                const boyVal = getRandomElement(koot.boy);
+                const girlVal = getRandomElement(koot.girl);
+
+                const row = `
+                    <tr>
+                        <td><strong>${koot.name}</strong></td>
+                        <td>${boyVal}</td>
+                        <td>${girlVal}</td>
+                        <td><strong>${koot.score}</strong></td>
+                        <td>${koot.max}</td>
+                        <td>${koot.explanation}</td>
+                    </tr>
+                `;
+                tableBody.innerHTML += row;
+            });
+            
+            const percentage = (totalGunaScore / 36 * 100).toFixed(2);
+            document.getElementById('total-score').innerText = `Total Guna Milan Score: ${totalGunaScore} / 36`;
+            document.getElementById('score-percentage').innerText = `Matching Percentage: ${percentage}%`;
+        }
+
+        function generateKundliCharts(boyName, girlName) {
+            document.getElementById('boy-chart-name').innerText = `${boyName}'s Chart (वर की कुंडली)`;
+            document.getElementById('girl-chart-name').innerText = `${girlName}'s Chart (वधु की कुंडली)`;
+
+            const planets = ['Asc', 'Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa', 'Ra', 'Ke'];
+            const houses = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+            
+            function populateChart(tableId) {
+                const housePlanets = {};
+                houses.forEach(h => housePlanets[h] = []);
+                
+                // Randomly place planets
+                const shuffledHouses = [...houses].sort(() => 0.5 - Math.random());
+                planets.forEach((p, i) => {
+                    housePlanets[shuffledHouses[i]].push(p);
+                });
+
+                const chartHtml = `
+                    <tbody>
+                        <tr>
+                            <td><span class="house-number">2</span><div class="planets">${housePlanets[2].join(' ')}</div></td>
+                            <td rowspan="2"><span class="house-number">1</span><div class="planets">${housePlanets[1].join(' ')}</div></td>
+                            <td><span class="house-number">12</span><div class="planets">${housePlanets[12].join(' ')}</div></td>
+                        </tr>
+                        <tr>
+                             <td><span class="house-number">3</span><div class="planets">${housePlanets[3].join(' ')}</div></td>
+                             <td><span class="house-number">11</span><div class="planets">${housePlanets[11].join(' ')}</div></td>
+                        </tr>
+                         <tr>
+                            <td><span class="house-number">4</span><div class="planets">${housePlanets[4].join(' ')}</div></td>
+                            <td><span class="house-number">10</span><div class="planets">${housePlanets[10].join(' ')}</div></td>
+                             <td><span class="house-number">8</span><div class="planets">${housePlanets[8].join(' ')}</div></td>
+                        </tr>
+                         <tr>
+                            <td><span class="house-number">5</span><div class="planets">${housePlanets[5].join(' ')}</div></td>
+                            <td rowspan="2"><span class="house-number">7</span><div class="planets">${housePlanets[7].join(' ')}</div></td>
+                             <td><span class="house-number">9</span><div class="planets">${housePlanets[9].join(' ')}</div></td>
+                        </tr>
+                         <tr>
+                            <td><span class="house-number">6</span><div class="planets">${housePlanets[6].join(' ')}</div></td>
+                        </tr>
+                    </tbody>
+                `;
+                 document.getElementById(tableId).innerHTML = chartHtml;
+            }
+
+            populateChart('boy-chart-table');
+            populateChart('girl-chart-table');
+        }
+
+        function generateDoshaAnalysis() {
+            const container = document.getElementById('dosha-analysis');
+            container.innerHTML = '';
+            
+            const doshas = [
+                { name: 'Mangal Dosh (मांगलिक दोष)', present: Math.random() > 0.7, desc: 'Indicates potential conflict and hurdles in married life. Mars is placed in a conflicting house.', remedy: 'Perform Kumbh Vivah before marriage. Chant Hanuman Chalisa daily.' },
+                { name: 'Nadi Dosh (नाड़ी दोष)', present: totalGunaScore < 20 && Math.random() > 0.5, desc: 'Potential issues related to health and progeny. Both partners share the same Nadi type.', remedy: 'Perform Nadi Dosha Nivaran Puja. Donate grains and clothes to the needy.' },
+                { name: 'Bhakoot Dosh (भकूट दोष)', present: totalGunaScore < 20 && Math.random() > 0.6, desc: 'Can lead to financial problems and misunderstandings between partners.', remedy: 'Chant the Mahamrityunjay Mantra. Perform Bhakoot Dosha Shanti Puja.' },
+                { name: 'Shani/Rahu Influence (शनि/राहु प्रभाव)', present: Math.random() > 0.6, desc: 'May cause delays, obstacles, and unexpected challenges in marital life.', remedy: 'Worship Lord Shani on Saturdays. Offer water to a Peepal tree.' },
+            ];
+            
+            doshas.forEach(dosha => {
+                const isPresent = dosha.present;
+                const cardClass = isPresent ? 'dosha-present' : 'dosha-absent';
+                const status = isPresent ? 'PRESENT (दोष है)' : 'ABSENT (दोष नहीं है)';
+                let content = `
+                    <div class="dosha-card ${cardClass}">
+                        <h4>${dosha.name} - <strong>${status}</strong></h4>
+                `;
+                if(isPresent) {
+                    content += `<p><strong>Description:</strong> ${dosha.desc}</p>
+                                <p><strong>Remedies (उपाय):</strong> ${dosha.remedy}</p>`;
+                } else {
+                    content += `<p>No significant malefic influence found. यह एक शुभ संकेत है।</p>`;
+                }
+                content += `</div>`;
+                container.innerHTML += content;
+            });
+        }
+
+        function generateCompatibilityAnalysis() {
+            const container = document.getElementById('compatibility-analysis');
+            let content = '';
+            
+            if (totalGunaScore > 24) {
+                content = `
+                    <p><strong>Mental Compatibility (मानसिक अनुकूलता):</strong> Both partners share an excellent mental wavelength. Their thoughts, values, and ideologies are in great harmony, which will lead to a deep understanding and mutual respect. Communication will be a strong point in their relationship. दोनों के बीच वैचारिक सामंजस्य उत्तम रहेगा।</p>
+                    <p><strong>Physical & Health Compatibility (शारीरिक अनुकूलता):</strong> The Yoni and Nadi koot matching indicates strong physical attraction and good health for both partners and their future progeny. Their energies complement each other, promising a blissful and healthy life together. स्वास्थ्य एवं संतान पक्ष से यह मिलान उत्तम है।</p>
+                    <p><strong>Financial & Prosperity (आर्थिक समृद्धि):</strong> The Graha Maitri and Bhakoot match suggests excellent prospects for financial growth and prosperity after marriage. They will support each other's career goals and build wealth together. विवाह के बाद भाग्य का साथ मिलेगा और धन-धान्य की वृद्धि होगी।</p>
+                    <p><strong>Family & Social Life (पारिवारिक जीवन):</strong> The couple will enjoy a harmonious relationship with their respective families. Their combined nature (Gana) is compatible, ensuring a peaceful and socially respectable family life. पारिवारिक सुख बना रहेगा।</p>
+                `;
+            } else if (totalGunaScore >= 18) {
+                content = `
+                    <p><strong>Mental Compatibility (मानसिक अनुकूलता):</strong> There is a reasonable level of mental compatibility. While there might be occasional differences in opinion, they can be resolved with mature communication and understanding. A little effort will be required to maintain complete harmony. वैचारिक मतभेद संभव हैं, परन्तु संवाद से हल हो जाएंगे।</p>
+                    <p><strong>Physical & Health Compatibility (शारीरिक अनुकूलता):</strong> The physical compatibility is average. Some attention may be needed towards health matters. With a balanced lifestyle and mutual care, they can lead a healthy life. स्वास्थ्य के प्रति सचेत रहने की आवश्यकता है।</p>
+                    <p><strong>Financial & Prosperity (आर्थिक समृद्धि):</strong> The financial path will be stable, with moderate growth. Bhakoot compatibility is average, so careful financial planning is advised to avoid stress. Mutual cooperation will be key to their prosperity. आर्थिक मामलों में योजना बनाकर चलना उत्तम रहेगा।</p>
+                    <p><strong>Family & Social Life (पारिवारिक जीवन):</strong> The couple will need to make adjustments to maintain peace with extended family. Their temperaments have some differences, but with patience, they can build a happy family life. परिवार में सामंजस्य के लिए प्रयास करने होंगे।</p>
+                `;
+            } else {
+                content = `
+                    <p><strong>Mental Compatibility (मानसिक अनुकूलता):</strong> There are significant differences in the mental makeup and thought processes of the partners. This may lead to frequent arguments and a lack of understanding. A high degree of compromise will be needed. वैचारिक मतभेद अधिक होने की संभावना है, जिससे तनाव हो सकता है।</p>
+                    <p><strong>Physical & Health Compatibility (शारीरिक अनुकूलता):</strong> The matching indicates potential challenges in terms of physical compatibility and health. Nadi Dosha, if present, is a serious concern for progeny and well-being. This area requires careful consideration. स्वास्थ्य एवं संतान पक्ष से यह मिलान चिंताजनक है।</p>
+                    <p><strong>Financial & Prosperity (आर्थिक समृद्धि):</strong> Bhakoot dosha is indicated, which can create obstacles in financial matters and lead to instability. The couple may face hardships in accumulating wealth. आर्थिक पक्ष कमजोर रहने की संभावना है।</p>
+                    <p><strong>Family & Social Life (पारिवारिक जीवन):</strong> Significant differences in temperament (Gana) and social outlook can cause friction within the family. Adjusting to each other's families could be a major challenge. पारिवारिक जीवन में अशांति की आशंका है।</p>
+                `;
+            }
+            container.innerHTML = content;
+        }
+
+        function generateFinalVerdict() {
+            const verdictElem = document.getElementById('final-verdict-text');
+            const summaryElem = document.getElementById('final-summary');
+            const positiveList = document.getElementById('positive-points-list');
+            const negativeList = document.getElementById('negative-points-list');
+            
+            positiveList.innerHTML = '';
+            negativeList.innerHTML = '';
+
+            let verdictText, verdictClass, summaryText;
+            
+            const allPositives = ['Good mental sync (उत्तम मानसिक तालमेल)', 'Strong physical compatibility (शारीरिक आकर्षण)', 'Harmonious family life (पारिवारिक सुख)', 'Good financial prospects (आर्थिक समृद्धि)', 'Destiny supports the match (भाग्य का साथ)'];
+            const allNegatives = ['Presence of Mangal Dosh (मांगलिक दोष)', 'Nadi Dosha requires attention (नाड़ी दोष)', 'Temperamental differences (स्वभाव में भिन्नता)', 'Bhakoot Dosha affecting finance (भकूट दोष)', 'Poor mental wavelength (वैचारिक मतभेद)'];
+
+            if (totalGunaScore > 24) {
+                verdictText = 'विवाह के लिए यह मिलान उत्तम है (Match is Highly Recommended)';
+                verdictClass = 'verdict-good';
+                summaryText = `With an excellent Guna score of ${totalGunaScore}, this is a highly compatible match. The horoscopes align beautifully on almost all fronts - be it mental, physical, or financial. The couple is destined to lead a happy, prosperous, and fulfilling married life with the blessings of the planets. This union is strongly advised.`;
+                getRandomElement(allPositives, 3).forEach(p => positiveList.innerHTML += `<li>${p}</li>`);
+                negativeList.innerHTML = `<li>No major negative points found (कोई प्रमुख दोष नहीं).</li>`;
+            } else if (totalGunaScore >= 18) {
+                verdictText = 'विवाह के लिए यह मिलान सामान्य है (Match is Acceptable)';
+                verdictClass = 'verdict-avg';
+                summaryText = `The Guna Milan score of ${totalGunaScore} indicates an average or acceptable match. While there is a decent foundation of compatibility, certain areas may require compromise and effort from both partners. Some minor doshas might be present, but their effects can be mitigated with remedies. Marriage can be considered after performing the suggested pujas.`;
+                 getRandomElement(allPositives, 2).forEach(p => positiveList.innerHTML += `<li>${p}</li>`);
+                 getRandomElement(allNegatives, 2).forEach(p => negativeList.innerHTML += `<li>${p}</li>`);
+            } else {
+                verdictText = 'विवाह के लिए यह मिलान अनुचित है (Match is Not Recommended)';
+                verdictClass = 'verdict-bad';
+                summaryText = `The Guna score of ${totalGunaScore} is below the acceptable threshold for a happy marriage. There are several significant incompatibilities and doshas in this match, which could lead to conflicts, health issues, and financial distress. It is strongly advised to reconsider this alliance, as it may not lead to a harmonious and prosperous married life.`;
+                getRandomElement(allPositives, 1).forEach(p => positiveList.innerHTML += `<li>${p}</li>`);
+                getRandomElement(allNegatives, 3).forEach(p => negativeList.innerHTML += `<li>${p}</li>`);
+            }
+            
+            verdictElem.innerText = verdictText;
+            verdictElem.className = verdictClass;
+            summaryElem.innerText = summaryText;
+        }
+
+    </script>
+</body>
+</html>
